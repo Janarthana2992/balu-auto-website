@@ -77,7 +77,7 @@ export function SiteHeader() {
         <div className="wrap flex h-9 items-center justify-between text-[12.5px] text-navy-200">
           <p className="flex items-center gap-2">
             <MapPin className="size-3.5 text-amber" />
-            Mettukuppam Industrial Complex, Thoraipakkam, Chennai, India
+            Uthukadu, Walajabad, Kanchipuram District, Tamil Nadu
           </p>
           <div className="flex items-center gap-6">
             <a href={`tel:${site.phones[0].tel}`} className="flex items-center gap-2 hover:text-white">
@@ -92,7 +92,7 @@ export function SiteHeader() {
         </div>
       </div>
 
-      <div className="wrap flex h-[68px] items-center justify-between gap-6 lg:h-[76px]">
+      <div className="wrap flex h-[68px] items-center justify-between gap-6 lg:h-[76px] lg:gap-4 xl:gap-6">
         <Link href="/" aria-label={`${site.shortName} home`} className="flex shrink-0 items-center">
           <Image src="/images/brand/balu-logo.png" alt="Balu Auto Components" width={640} height={189} unoptimized priority className="h-10 w-auto lg:h-11" />
         </Link>
@@ -107,10 +107,10 @@ export function SiteHeader() {
                     <Link
                       href={group.href}
                       aria-current={isActive(group.href) ? "page" : undefined}
-                      className={`relative flex h-[76px] items-center px-4 font-display text-[14.5px] font-medium transition-colors hover:text-white ${active ? "text-white" : "text-navy-200"}`}
+                      className={`relative flex h-[76px] items-center px-2.5 xl:px-4 font-display text-[14.5px] font-medium transition-colors hover:text-white ${active ? "text-white" : "text-navy-200"}`}
                     >
                       {group.label}
-                      {active && <span aria-hidden="true" className="absolute inset-x-4 bottom-0 h-0.5 bg-amber" />}
+                      {active && <span aria-hidden="true" className="absolute inset-x-2.5 bottom-0 h-0.5 bg-amber xl:inset-x-4" />}
                     </Link>
                   </li>
                 );
@@ -123,11 +123,11 @@ export function SiteHeader() {
                     aria-expanded={expanded}
                     aria-controls={`menu-${group.label}`}
                     onClick={() => setOpen(expanded ? null : group.label)}
-                    className={`relative flex h-[76px] items-center gap-1.5 px-4 font-display text-[14.5px] font-medium transition-colors hover:text-white ${active || expanded ? "text-white" : "text-navy-200"}`}
+                    className={`relative flex h-[76px] items-center gap-1.5 px-2.5 xl:px-4 font-display text-[14.5px] font-medium transition-colors hover:text-white ${active || expanded ? "text-white" : "text-navy-200"}`}
                   >
                     {group.label}
                     <ChevronDown className={`size-3.5 transition-transform duration-200 ${expanded ? "rotate-180" : ""}`} />
-                    {active && <span aria-hidden="true" className="absolute inset-x-4 bottom-0 h-0.5 bg-amber" />}
+                    {active && <span aria-hidden="true" className="absolute inset-x-2.5 bottom-0 h-0.5 bg-amber xl:inset-x-4" />}
                   </button>
                   <div
                     id={`menu-${group.label}`}
@@ -156,10 +156,10 @@ export function SiteHeader() {
           </ul>
         </nav>
 
-        <div className="flex items-center gap-2 sm:gap-3">
+        <div className="flex shrink-0 items-center gap-2 sm:gap-3">
           <Link
             href="/contact#enquiry-list"
-            className="relative hidden h-11 items-center gap-2 rounded-[2px] border border-white/15 px-3.5 text-sm text-navy-200 transition-colors hover:border-white/40 hover:text-white sm:inline-flex"
+            className="relative hidden h-11 shrink-0 items-center gap-2 whitespace-nowrap rounded-[2px] border border-white/15 px-3.5 text-sm text-navy-200 transition-colors hover:border-white/40 hover:text-white sm:inline-flex lg:hidden xl:inline-flex"
           >
             <ListIcon className="size-4" />
             <span className="hidden xl:inline">Enquiry list</span>
@@ -172,7 +172,7 @@ export function SiteHeader() {
           </Link>
           <Link
             href="/contact"
-            className="group hidden h-11 items-center gap-2.5 rounded-[2px] bg-amber px-5 font-display text-sm font-semibold text-navy-950 transition-colors hover:bg-amber-600 xs:inline-flex"
+            className="group hidden h-11 shrink-0 items-center gap-2.5 whitespace-nowrap rounded-[2px] bg-amber px-5 font-display text-sm font-semibold text-navy-950 transition-colors hover:bg-amber-600 xs:inline-flex"
           >
             Request a quote
             <ArrowRight className="size-4 transition-transform group-hover:translate-x-1" />

@@ -10,8 +10,8 @@ import { groupTotal, inspectionEquipment, machineGroups, plantFigures, totalMach
 import { addressOneLine, site } from "@/content/site";
 
 export const metadata: Metadata = {
-  title: "Plants & Infrastructure | Machine List and Chennai Plant",
-  description: `Manufacturing infrastructure at Balu Auto Components, Chennai: ${totalMachines} machines including Wickman multi-spindle automatics, Index and Traub single-spindle automatics, CNC turning, VMC, grinding and thread rolling.`,
+  title: "Plants & Infrastructure | Machine List and Kanchipuram Plant",
+  description: `Manufacturing infrastructure at Balu Auto Components, Kanchipuram, Tamil Nadu: ${totalMachines} machines including Wickman multi-spindle automatics, Index and Traub single-spindle automatics, CNC turning, VMC, grinding and thread rolling.`,
   alternates: { canonical: "/infrastructure" },
 };
 
@@ -29,7 +29,7 @@ export default function InfrastructurePage() {
         crumbs={[{ label: "Plants & infrastructure" }]}
         eyebrow="Plants & infrastructure"
         title={`${totalMachines} machines, organised around the turned part.`}
-        lead="Our Chennai plant combines volume automatic lathes with CNC turning, vertical machining, grinding, thread rolling and an inspection room. The full machine list is published below."
+        lead="Our plant combines volume automatic lathes with CNC turning, vertical machining, grinding, thread rolling and an inspection room. The full machine list is published below."
       >
         <ButtonLink href="#machine-list">View machine list</ButtonLink>
         <ButtonLink href="#new-plant" variant="outline-light">
@@ -56,13 +56,13 @@ export default function InfrastructurePage() {
         <div className="wrap grid gap-12 lg:grid-cols-12 lg:gap-16">
           <Reveal className="lg:col-span-5">
             <Eyebrow index="01">Plant location</Eyebrow>
-            <h2 className="display-2 mt-5 text-navy-900">Chennai, Tamil Nadu.</h2>
+            <h2 className="display-2 mt-5 text-navy-900">Kanchipuram, Tamil Nadu.</h2>
             <p className="mt-6 text-[17px] leading-relaxed text-graphite-600">
-              The plant and registered office are at the Mettukuppam Industrial Complex in Thoraipakkam, on Chennai&apos;s southern industrial corridor.
+              The plant is at Uthukadu village in Walajabad Taluk, Kanchipuram District.
             </p>
             <div className="relative mt-8 bg-paper p-6">
               <CornerTicks />
-              <p className="label text-graphite-500">Plant & registered office</p>
+              <p className="label text-graphite-500">Plant address</p>
               <address className="mt-3 text-[17px] not-italic leading-relaxed text-navy-900">
                 {site.name}
                 <br />
@@ -245,7 +245,7 @@ export default function InfrastructurePage() {
         </div>
       </section>
 
-      <CtaBand title="Planning a supplier visit or audit?" lead="Contact our sales team to arrange a plant visit in Chennai, or to request the machine list as a document." />
+      <CtaBand title="Planning a supplier visit or audit?" lead="Contact our sales team to arrange a plant visit, or to request the machine list as a document." />
     </>
   );
 }

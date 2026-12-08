@@ -3,13 +3,13 @@ import { Suspense } from "react";
 import { Clock, Mail, MapPin, Phone, WhatsApp } from "@/components/icons";
 import { QuoteForm } from "@/components/quote-form";
 import { CornerTicks } from "@/components/tech-drawing";
-import { PageHero, Pending } from "@/components/ui";
+import { PageHero } from "@/components/ui";
 import { addressOneLine, site, whatsappLink } from "@/content/site";
 
 export const metadata: Metadata = {
   title: "Contact & Request a Quote",
   description:
-    "Request a quotation from Balu Auto Components. Send your drawing, material and quantity, or contact our sales team in Chennai by phone, email or WhatsApp.",
+    "Request a quotation from Balu Auto Components. Send your drawing, material and quantity, or contact our sales team by phone, email or WhatsApp.",
   alternates: { canonical: "/contact" },
 };
 
@@ -90,7 +90,7 @@ export default function ContactPage() {
               </div>
 
               <div className="border border-steel-200 p-7">
-                <p className="label text-graphite-500">Plant & registered office</p>
+                <p className="label text-graphite-500">Plant address</p>
                 <address className="mt-4 flex gap-4 not-italic">
                   <MapPin className="mt-1 size-5 shrink-0 text-amber-800" />
                   <span className="text-[15px] leading-relaxed text-navy-900">
@@ -114,7 +114,7 @@ export default function ContactPage() {
                   Open in Google Maps for directions
                 </a>
                 <p className="mt-4 text-[13px] text-graphite-500">
-                  GSTIN / CIN: <Pending>To be supplied</Pending>
+                  GSTIN: <span className="font-mono text-graphite-700">{site.gstin}</span>
                 </p>
               </div>
             </div>

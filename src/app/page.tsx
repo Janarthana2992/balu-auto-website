@@ -37,7 +37,7 @@ export default function HomePage() {
         <div aria-hidden="true" className="absolute inset-y-0 right-0 hidden w-[46%] bg-gradient-to-l from-navy-950/70 to-transparent lg:block" />
         <div className="wrap relative grid gap-10 pb-12 pt-12 lg:grid-cols-12 lg:gap-6 lg:pb-16 lg:pt-20">
           <div className="lg:col-span-6 xl:col-span-6">
-            <Eyebrow tone="dark">Precision turned components · Chennai, India</Eyebrow>
+            <Eyebrow tone="dark">Precision turned components · Tamil Nadu, India</Eyebrow>
             <h1 className="display-1 mt-6">
               Turned, machined and ground <span className="text-amber">to your drawing.</span>
             </h1>

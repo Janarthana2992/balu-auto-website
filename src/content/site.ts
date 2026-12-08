@@ -10,7 +10,7 @@ export const site = {
   url: "https://www.baluauto.com",
   tagline: "Precision turned components, CNC machining, milling and grinding",
   description:
-    "Balu Auto Components Pvt. Ltd., Chennai, manufactures precision turned parts, CNC machined components, hydraulic adaptors and custom engineering components on multi-spindle, single-spindle, CNC and VMC machines.",
+    "Balu Auto Components Pvt. Ltd., Kanchipuram, Tamil Nadu, manufactures precision turned parts, CNC machined components, hydraulic adaptors and custom engineering components on multi-spindle, single-spindle, CNC and VMC machines.",
   email: "sales@baluauto.com",
   infoEmail: "info@baluauto.com",
   phones: [
@@ -21,17 +21,20 @@ export const site = {
   /** Primary mobile from the live site. Confirm it is WhatsApp-enabled before launch. */
   whatsapp: "919962010768",
   address: {
-    line1: "No. 4, MCN Nagar, Mettukuppam Industrial Complex",
-    line2: "Okkiyam, Thoraipakkam",
-    city: "Chennai",
-    postcode: "600 096",
+    line1: "11/1B, Kirithiripet Road",
+    line2: "Uthukadu Village & Post, Walajabad Taluk",
+    city: "Kanchipuram District",
+    locality: "Walajabad",
+    postcode: "631 605",
     region: "Tamil Nadu",
     country: "India",
   },
+  /** From the plant signboard. */
+  gstin: "33AADCB8155H1ZR",
   mapsEmbed:
-    "https://www.google.com/maps?q=Balu+Auto+Components,+Thoraipakkam,+Chennai,+Tamil+Nadu,+India&z=14&output=embed",
+    "https://www.google.com/maps?q=Uthukadu,+Walajabad,+Kanchipuram,+Tamil+Nadu+631605,+India&z=14&output=embed",
   mapsLink:
-    "https://www.google.com/maps/search/?api=1&query=Balu+Auto+Components+Thoraipakkam+Chennai",
+    "https://www.google.com/maps/search/?api=1&query=Uthukadu%2C+Walajabad%2C+Kanchipuram%2C+Tamil+Nadu+631605",
   copyrightYear: 2026,
 } as const;
 

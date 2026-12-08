@@ -15,7 +15,7 @@ const plexMono = IBM_Plex_Mono({ subsets: ["latin"], weight: ["400", "500"], var
 export const metadata: Metadata = {
   metadataBase: new URL(site.url),
   title: {
-    default: "Balu Auto Components | Precision Turned Components & CNC Machining, Chennai",
+    default: "Balu Auto Components | Precision Turned Components & CNC Machining, Tamil Nadu",
     template: "%s | Balu Auto Components",
   },
   description: site.description,
@@ -27,7 +27,8 @@ export const metadata: Metadata = {
     "hydraulic adaptors",
     "BSPP fittings",
     "turned parts manufacturer India",
-    "Chennai",
+    "Kanchipuram",
+    "Tamil Nadu",
   ],
   openGraph: {
     type: "website",
@@ -61,12 +62,13 @@ const organization = {
   description: site.description,
   email: site.email,
   telephone: site.phones[0].tel,
+  taxID: site.gstin,
   address: {
     "@type": "PostalAddress",
     streetAddress: `${site.address.line1}, ${site.address.line2}`,
-    addressLocality: site.address.city,
+    addressLocality: site.address.locality,
     addressRegion: site.address.region,
-    postalCode: "600096",
+    postalCode: "631605",
     addressCountry: "IN",
   },
   contactPoint: site.phones.map((p) => ({

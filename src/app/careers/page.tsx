@@ -8,7 +8,7 @@ import { site } from "@/content/site";
 export const metadata: Metadata = {
   title: "Careers | Machine Setter, Operator and Maintenance Vacancies",
   description:
-    "Current vacancies at Balu Auto Components, Chennai: machine setter for multi-spindle and single-spindle automatics, machine operator and machine maintenance engineer. Apply online.",
+    "Current vacancies at Balu Auto Components, Kanchipuram, Tamil Nadu: machine setter for multi-spindle and single-spindle automatics, machine operator and machine maintenance engineer. Apply online.",
   alternates: { canonical: "/careers" },
 };
 
@@ -44,7 +44,7 @@ export default function CareersPage() {
         crumbs={[{ label: "Careers" }]}
         eyebrow="Careers"
         title="Work where the parts are actually made."
-        lead="We are looking for people who know automatic lathes, or who want to learn. Three shop-floor roles are open at our Chennai plant."
+        lead="We are looking for people who know automatic lathes, or who want to learn. Three shop-floor roles are open at our plant."
       >
         <ButtonLink href="#apply">Apply now</ButtonLink>
         <ButtonLink href="#vacancies" variant="outline-light" arrow={false}>
@@ -54,7 +54,7 @@ export default function CareersPage() {
 
       <section id="vacancies" className="section-y scroll-mt-24">
         <div className="wrap">
-          <SectionHead index="01" eyebrow="Current vacancies" title="Three open roles." lead="All roles are based at Mettukuppam Industrial Complex, Thoraipakkam, Chennai." />
+          <SectionHead index="01" eyebrow="Current vacancies" title="Three open roles." lead="All roles are based at our plant in Uthukadu, Walajabad Taluk, Kanchipuram District." />
           <ul className="mt-14 border-t border-navy-900">
             {vacancies.map((job, i) => (
               <Reveal as="li" key={job.id} delay={i * 60} className="grid gap-5 border-b border-steel-200 py-8 lg:grid-cols-12 lg:gap-10">
@@ -64,7 +64,7 @@ export default function CareersPage() {
                   </span>
                   <h3 className="mt-3 font-display text-2xl font-bold tracking-[-0.02em] text-navy-900">{job.title}</h3>
                   <p className="mt-2 flex items-center gap-2 text-sm text-graphite-500">
-                    <MapPin className="size-4" /> Chennai, India
+                    <MapPin className="size-4" /> Walajabad, Kanchipuram
                   </p>
                 </div>
                 <div className="lg:col-span-6">
@@ -125,7 +125,7 @@ export default function CareersPage() {
             hiringOrganization: { "@type": "Organization", name: site.name, sameAs: site.url },
             jobLocation: {
               "@type": "Place",
-              address: { "@type": "PostalAddress", streetAddress: site.address.line1, addressLocality: "Chennai", addressRegion: "Tamil Nadu", postalCode: "600096", addressCountry: "IN" },
+              address: { "@type": "PostalAddress", streetAddress: `${site.address.line1}, ${site.address.line2}`, addressLocality: site.address.locality, addressRegion: "Tamil Nadu", postalCode: "631605", addressCountry: "IN" },
             },
             employmentType: "FULL_TIME",
             directApply: true,

@@ -11,7 +11,8 @@ Everything below is marked on the site as a placeholder. Nothing has been filled
 | WhatsApp number | Floating button, mobile bar, forms | Uses 99620 10768. Confirm this number is on WhatsApp Business. |
 | Machine list | Infrastructure, home, capabilities | Taken from the live plant list (160 machines). The catalogue PDF shows an older, smaller list. Confirm the live list is current. |
 | Year established, headcount, plant area | About facts table | Not published anywhere. |
-| GSTIN / CIN | Contact page | The old footer shows pre-GST numbers (TNGST 33640926429, CST 1010656), which are obsolete and were left out. |
+| Address | Header, footer, contact, about, infrastructure | Replaced on 2026-12-08 with the address from the plant signboard (Uthukadu, Walajabad Taluk, Kanchipuram – 631 605). The road name "Kirithiripet" is hand-written on the sign; confirm the spelling. The old Thoraipakkam, Chennai address was removed. |
+| GSTIN | Contact, about | 33AADCB8155H1ZR, read from the signboard (check digit valid). CIN still not supplied. |
 | Office hours | Contact page | Not published. |
 | Quality process wording | Quality page, section 03 | Drafted from the company's own statements; needs sign-off by QA. |
 | Vacancies | Careers | Copied from the live site, which has not been updated since 2014. Confirm the three roles are still open. |

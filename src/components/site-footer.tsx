@@ -46,7 +46,7 @@ export function SiteFooter() {
         <div className="lg:col-span-4">
           <Image src="/images/brand/balu-logo.png" alt="Balu Auto Components" width={640} height={189} unoptimized className="h-12 w-auto" />
           <p className="mt-6 max-w-sm text-[15px] leading-relaxed">
-            Manufacturer of precision turned parts, CNC machined components, hydraulic adaptors and custom engineering components. Chennai, India.
+            Manufacturer of precision turned parts, CNC machined components, hydraulic adaptors and custom engineering components. Kanchipuram, Tamil Nadu, India.
           </p>
           <ul className="mt-7 space-y-3 text-[15px]">
             <li className="flex gap-3">

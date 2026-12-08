@@ -1,6 +1,6 @@
 # Balu Auto Components website (UI)
 
-Redesign of [baluauto.com](https://www.baluauto.com/) for Balu Auto Components Pvt. Ltd., Chennai: a precision turned components and CNC machining manufacturer. This repository is the **front end only**. There is no server, database or mail service.
+Redesign of [baluauto.com](https://www.baluauto.com/) for Balu Auto Components Pvt. Ltd., Kanchipuram, Tamil Nadu: a precision turned components and CNC machining manufacturer. This repository is the **front end only**. There is no server, database or mail service.
 
 ## Stack
 

@@ -7,9 +7,9 @@ import { plantFigures, totalMachines } from "@/content/machines";
 import { addressOneLine, materials, site } from "@/content/site";
 
 export const metadata: Metadata = {
-  title: "About Us | Precision Turned Parts Manufacturer in Chennai",
+  title: "About Us | Precision Turned Parts Manufacturer in Tamil Nadu",
   description:
-    "Balu Auto Components Pvt. Ltd. is a Chennai manufacturer of precision turned and machined components using multi-spindle, single-spindle, CNC and VMC machines, with in-house tool making and inspection.",
+    "Balu Auto Components Pvt. Ltd. is a Kanchipuram, Tamil Nadu manufacturer of precision turned and machined components using multi-spindle, single-spindle, CNC and VMC machines, with in-house tool making and inspection.",
   alternates: { canonical: "/about" },
 };
 
@@ -25,7 +25,8 @@ const strengths = [
 
 const facts: { k: string; v: React.ReactNode }[] = [
   { k: "Legal name", v: "Balu Auto Components Pvt. Ltd." },
-  { k: "Registered address", v: addressOneLine },
+  { k: "Address", v: addressOneLine },
+  { k: "GSTIN", v: site.gstin },
   { k: "Core activity", v: "Precision turned and machined components; hydraulic adaptors" },
   { k: "Sales contact", v: site.email },
   { k: "Year established", v: <Pending>To be confirmed</Pending> },
@@ -58,7 +59,7 @@ export default function AboutPage() {
             <h2 className="display-2 mt-5 text-navy-900">Whatever your requirement, we are confident we can assist.</h2>
             <div className="mt-7 space-y-5 text-[17px] leading-relaxed text-graphite-600">
               <p>
-                We are a manufacturer of turned parts, CNC precision machining, milling and grinding, based at the Mettukuppam Industrial Complex in Thoraipakkam, Chennai. A variety of supporting machinery,
+                We are a manufacturer of turned parts, CNC precision machining, milling and grinding, based at Uthukadu, Walajabad Taluk, in Kanchipuram District, Tamil Nadu. A variety of supporting machinery,
                 including grinding, thread rolling and both conventional and polygon milling, lets us deliver fully finished components to the customer&apos;s requirement.
               </p>
               <p>
