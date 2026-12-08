@@ -1,0 +1,50 @@
+# Content still needed from Balu Auto Components
+
+Everything below is marked on the site as a placeholder. Nothing has been filled with invented data.
+
+## Must confirm before launch
+
+| Item | Where it appears | Note |
+| --- | --- | --- |
+| Certifications | Quality page, About facts | The old catalogue PDF mentions "TS16949". That standard has since been replaced by IATF 16949. Supply the current certificate, certifying body and expiry date, or remove the section. |
+| Phone numbers | Header, footer, contact | The live site lists 09962010768 / 797 / 792. The catalogue PDF lists different numbers (09962010058, 9962010773, 9962010794, 9884050175). The site uses the live-site numbers. |
+| WhatsApp number | Floating button, mobile bar, forms | Uses 99620 10768. Confirm this number is on WhatsApp Business. |
+| Machine list | Infrastructure, home, capabilities | Taken from the live plant list (160 machines). The catalogue PDF shows an older, smaller list. Confirm the live list is current. |
+| Year established, headcount, plant area | About facts table | Not published anywhere. |
+| GSTIN / CIN | Contact page | The old footer shows pre-GST numbers (TNGST 33640926429, CST 1010656), which are obsolete and were left out. |
+| Office hours | Contact page | Not published. |
+| Quality process wording | Quality page, section 03 | Drafted from the company's own statements; needs sign-off by QA. |
+| Vacancies | Careers | Copied from the live site, which has not been updated since 2014. Confirm the three roles are still open. |
+
+## Photography
+
+There are no genuine plant or shop-floor photographs. Slots are marked "Photograph to be supplied":
+
+- Home: multi-spindle shop floor (wide)
+- About: plant exterior or main production hall
+- Quality: inspection and standards room; profile projector in use
+- Infrastructure: multi-spindle section; CNC turning section; tool room
+- Industries: one representative-components photo per sector (six)
+
+To fill a slot, replace the `<PhotoSlot … />` with a `next/image` `<Image />`. A hero photograph can replace or sit behind the drawing in `src/app/page.tsx`.
+
+Product photographs are cropped from the catalogue PDF and are soft at large sizes. The 29 sample-part photos from the old site are 100–160 px thumbnails and are shown at native size. New product photography would lift the catalogue noticeably.
+
+## Product data
+
+- Material grades, plating/finish and pressure ratings are not in the catalogue. Product pages show these as "confirmed at quotation".
+- Two rows look like typos in the source PDF and were kept as printed: `100-1008` (5/8″ × 1/4″) and `430-1206` (3/8″ × 3/4″).
+- Nine sample parts are identified on the old site only by a reference (BUH-xxxxx, HMF90P08). Supply names if they should be shown.
+- Sector-specific reference parts for Electrical, Transmission and Textile are marked as pending.
+
+## Documents
+
+- Stand-alone company profile PDF (the profile currently exists only inside the catalogue)
+- Current quality certificates
+- Material and finish specification sheet
+
+## Technical follow-ups (outside this UI-only scope)
+
+- Connect the quote and careers forms to a mail service or CRM, including file upload
+- Add analytics and a cookie notice if required
+- Replace the Google Maps iframe with a keyed embed if usage limits matter
