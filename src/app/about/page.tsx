@@ -51,14 +51,14 @@ export default function AboutPage() {
           </Reveal>
           <Reveal delay={80}>
             <Image
-              src="/images/plant/new-plant-render-5.jpg"
-              alt="Architectural rendering of the production building at the new Balu Auto Components plant"
-              width={640}
-              height={358}
+              src="/images/plant/shop-floor-aisle.webp"
+              alt="View along a shop floor aisle from the mezzanine, with machines and component bins on both sides"
+              width={1600}
+              height={899}
               sizes="(min-width: 1024px) 45vw, 100vw"
               className="w-full rounded-2xl"
             />
-            <p className="mt-3 text-sm text-muted">Architectural rendering of the company&apos;s new plant.</p>
+            <p className="mt-3 text-sm text-muted">The shop floor seen from the mezzanine.</p>
           </Reveal>
         </div>
       </section>

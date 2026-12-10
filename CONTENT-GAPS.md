@@ -19,7 +19,7 @@ Items the company still needs to confirm or supply. Nothing has been filled with
 
 ## Photography
 
-There are no genuine plant or shop-floor photographs. Since the light redesign (2026-12-10) the site no longer shows empty photo placeholders; it uses the hero drawing, catalogue product photos and the new-plant renderings instead. Real photographs would improve these places most:
+Shop-floor photographs were supplied on 2026-12-10 (16 used, converted to WebP in `public/images/plant`). They replace the new-plant walkthrough video and renderings on Plant & machinery, Home and About. Captions name only what is visible on the machine nameplates; please confirm them. Photographs would still improve these places most:
 
 - Home hero and the About page (plant exterior or production hall)
 - Plant & machinery page (multi-spindle section, CNC section, tool room)

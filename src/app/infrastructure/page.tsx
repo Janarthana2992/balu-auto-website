@@ -1,6 +1,6 @@
 import type { Metadata } from "next";
-import Image from "next/image";
 import { MapPin, Phone } from "@/components/icons";
+import { PlantGallery } from "@/components/plant-gallery";
 import { PrintButton } from "@/components/print-button";
 import { Reveal } from "@/components/reveal";
 import { ButtonLink, CtaBand, PageHero, SectionHead } from "@/components/ui";
@@ -105,22 +105,11 @@ export default function InfrastructurePage() {
         </div>
       </section>
 
-      {/* ---------- New plant ---------- */}
-      <section id="new-plant" className="section-y scroll-mt-24">
+      {/* ---------- Shop floor photographs ---------- */}
+      <section id="shop-floor" className="section-y scroll-mt-24">
         <div className="wrap">
-          <SectionHead title="New plant walkthrough" lead="An architectural walkthrough of the company's new plant. These are computer-generated visualisations, not photographs." />
-          <div className="mt-8 grid gap-5 lg:grid-cols-3">
-            <Reveal className="lg:col-span-2">
-              <video controls preload="none" poster="/images/plant/new-plant-render-4.jpg" className="aspect-[640/358] w-full rounded-2xl bg-mist" aria-label="Architectural walkthrough of the new Balu Auto Components plant">
-                <source src="/media/new-plant-walkthrough.mp4" type="video/mp4" />
-                Your browser does not support embedded video. <a href="/media/new-plant-walkthrough.mp4">Download the walkthrough (MP4)</a>.
-              </video>
-            </Reveal>
-            <div className="grid grid-cols-2 gap-5 lg:grid-cols-1">
-              <Image src="/images/plant/new-plant-render-3.jpg" alt="Aerial rendering of the new plant site layout" width={640} height={358} sizes="(min-width: 1024px) 30vw, 50vw" className="w-full rounded-2xl" />
-              <Image src="/images/plant/new-plant-render-5.jpg" alt="Rendering of the production building and vehicle parking" width={640} height={358} sizes="(min-width: 1024px) 30vw, 50vw" className="w-full rounded-2xl" />
-            </div>
-          </div>
+          <SectionHead title="Inside the plant" lead="Photographs from the shop floor: the machine lines, multi-spindle automatics, CNC lathes and machining centres." />
+          <PlantGallery />
         </div>
       </section>
 

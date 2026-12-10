@@ -100,14 +100,14 @@ export default function HomePage() {
           <Reveal delay={80}>
             <figure>
               <Image
-                src="/images/plant/new-plant-render-4.jpg"
-                alt="Architectural rendering of the Balu Auto Components plant showing the company name board"
-                width={640}
-                height={358}
+                src="/images/plant/shop-floor-overview.webp"
+                alt="Overhead view of the shop floor with rows of automatic lathes on either side of a central aisle"
+                width={1600}
+                height={734}
                 sizes="(min-width: 1024px) 45vw, 100vw"
                 className="w-full rounded-2xl"
               />
-              <figcaption className="mt-3 text-sm text-muted">Architectural rendering of the company&apos;s new plant.</figcaption>
+              <figcaption className="mt-3 text-sm text-muted">Machine lines on the shop floor.</figcaption>
             </figure>
           </Reveal>
         </div>
