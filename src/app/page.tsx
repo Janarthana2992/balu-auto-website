@@ -1,13 +1,12 @@
 import Image from "next/image";
 import Link from "next/link";
-import { ArrowRight, CapabilityGlyph, Check } from "@/components/icons";
+import { ArrowRight, CapabilityGlyph, Check, Download } from "@/components/icons";
 import { Reveal } from "@/components/reveal";
-import { AdaptorDrawing } from "@/components/tech-drawing";
 import { ButtonLink, CtaBand, Eyebrow, SectionHead, TextLink } from "@/components/ui";
 import { capabilities } from "@/content/capabilities";
 import { industries } from "@/content/industries";
 import { plantFigures } from "@/content/machines";
-import { categories, families } from "@/content/products";
+import { categories, families, totalPartNumbers } from "@/content/products";
 import { materials } from "@/content/site";
 
 const featured = ["cnc-machining", "multi-spindle", "single-spindle", "vmc", "grinding", "tool-making"];
@@ -27,6 +26,8 @@ const categoryImage: Record<string, string> = {
   "plugs-nuts": "/images/fittings/717.jpg",
   bulkhead: "/images/fittings/108.jpg",
 };
+
+const CATALOGUE = "/downloads/balu-itm-hydraulic-fittings-catalogue.pdf";
 
 export default function HomePage() {
   return (
@@ -56,8 +57,28 @@ export default function HomePage() {
               ))}
             </ul>
           </div>
-          <div className="card hidden p-4 sm:block sm:p-6">
-            <AdaptorDrawing className="h-auto w-full" />
+          <div className="hidden gap-3 sm:grid sm:grid-cols-2 lg:gap-4">
+            <figure className="relative col-span-2 aspect-[16/9] overflow-hidden rounded-2xl bg-mist shadow-sm">
+              <Image src="/images/plant/shop-floor-overview.webp" alt="Overhead view of the shop floor with rows of automatic lathes on either side of a central aisle" fill priority sizes="(min-width: 1024px) 45vw, 100vw" className="object-cover" />
+              <figcaption className="absolute inset-x-0 bottom-0 bg-gradient-to-t from-ink/75 to-transparent px-4 pb-3 pt-10 text-sm font-semibold text-white">Machine lines on the shop floor</figcaption>
+            </figure>
+            <div className="card col-span-2 flex items-center gap-4 p-3 lg:gap-5 lg:p-4">
+              <a href={CATALOGUE} download className="relative block aspect-[848/1200] w-20 shrink-0 overflow-hidden rounded-lg shadow-md ring-1 ring-line transition-transform hover:-translate-y-0.5 lg:w-24" aria-label="Download the hydraulic fittings catalogue (PDF)">
+                <Image src="/images/brand/catalogue-cover.webp" alt="Cover of the Balu Auto Components hydraulic fittings catalogue" fill sizes="96px" className="object-cover" />
+              </a>
+              <div className="min-w-0">
+                <p className="font-display text-base font-bold text-ink lg:text-lg">Hydraulic fittings catalogue</p>
+                <p className="mt-0.5 text-sm text-muted">
+                  {families.length} product families · {totalPartNumbers} part numbers · PDF
+                </p>
+                <div className="mt-3 flex flex-wrap items-center gap-x-5 gap-y-2">
+                  <a href={CATALOGUE} download className="inline-flex items-center gap-2 font-display text-sm font-semibold text-brand hover:text-brand-dark">
+                    <Download className="size-4" /> Download catalogue
+                  </a>
+                  <TextLink href="/products">Browse products</TextLink>
+                </div>
+              </div>
+            </div>
           </div>
         </div>
       </section>
@@ -100,14 +121,14 @@ export default function HomePage() {
           <Reveal delay={80}>
             <figure>
               <Image
-                src="/images/plant/shop-floor-overview.webp"
-                alt="Overhead view of the shop floor with rows of automatic lathes on either side of a central aisle"
-                width={1600}
-                height={734}
+                src="/images/plant/automatics-row.webp"
+                alt="Row of multi-spindle automatic lathes along a shop floor aisle"
+                width={1200}
+                height={551}
                 sizes="(min-width: 1024px) 45vw, 100vw"
                 className="w-full rounded-2xl"
               />
-              <figcaption className="mt-3 text-sm text-muted">Machine lines on the shop floor.</figcaption>
+              <figcaption className="mt-3 text-sm text-muted">A row of automatics on the shop floor.</figcaption>
             </figure>
           </Reveal>
         </div>
