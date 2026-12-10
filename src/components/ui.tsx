@@ -2,19 +2,18 @@ import Link from "next/link";
 import type { ReactNode } from "react";
 import { ArrowRight } from "./icons";
 
-type Variant = "primary" | "dark" | "outline" | "outline-light";
+type Variant = "primary" | "brand" | "outline";
 
 const variants: Record<Variant, string> = {
-  primary: "bg-amber text-navy-950 hover:bg-amber-600",
-  dark: "bg-navy-900 text-white hover:bg-navy-700",
-  outline: "border border-navy-900/25 text-navy-900 hover:border-navy-900 hover:bg-navy-900 hover:text-white",
-  "outline-light": "border border-white/30 text-white hover:border-white hover:bg-white hover:text-navy-950",
+  primary: "bg-amber text-ink hover:bg-amber-600",
+  brand: "bg-brand text-white hover:bg-brand-dark",
+  outline: "border border-line bg-white text-ink hover:border-brand hover:text-brand",
 };
 
 export function buttonClass(variant: Variant = "primary", size: "md" | "lg" = "md") {
   return [
-    "group inline-flex items-center justify-center gap-2.5 rounded-[2px] font-display font-semibold tracking-[-0.01em] transition-colors duration-200",
-    size === "lg" ? "h-14 px-7 text-[15px]" : "h-11 px-5 text-sm",
+    "group inline-flex items-center justify-center gap-2 whitespace-nowrap rounded-lg font-display font-semibold transition-colors duration-200",
+    size === "lg" ? "h-12 px-6 text-[15px]" : "h-11 px-5 text-sm",
     variants[variant],
   ].join(" ");
 }
@@ -42,7 +41,7 @@ export function ButtonLink({
   const inner = (
     <>
       <span>{children}</span>
-      {arrow && <ArrowRight className="size-4 transition-transform duration-200 group-hover:translate-x-1" />}
+      {arrow && <ArrowRight className="size-4 transition-transform duration-200 group-hover:translate-x-0.5" />}
     </>
   );
   const external = /^(https?:|mailto:|tel:)/.test(href) || rest.download;
@@ -60,58 +59,36 @@ export function ButtonLink({
   );
 }
 
-/** Mono index + label used above every section heading. */
-export function Eyebrow({ index, children, tone = "light" }: { index?: string; children: ReactNode; tone?: "light" | "dark" }) {
-  return (
-    <p className={`label flex items-center gap-3 ${tone === "dark" ? "text-navy-200" : "text-graphite-500"}`}>
-      <span aria-hidden="true" className="inline-block h-px w-8 bg-amber" />
-      {index && <span className={tone === "dark" ? "text-amber" : "text-amber-800"}>{index}</span>}
-      <span>{children}</span>
-    </p>
-  );
+export function Eyebrow({ children }: { children: ReactNode }) {
+  return <p className="label text-brand">{children}</p>;
 }
 
 export function SectionHead({
-  index,
   eyebrow,
   title,
   lead,
-  tone = "light",
-  action,
+  center = false,
 }: {
-  index?: string;
-  eyebrow: string;
+  eyebrow?: string;
   title: ReactNode;
   lead?: ReactNode;
-  tone?: "light" | "dark";
-  action?: ReactNode;
+  center?: boolean;
 }) {
   return (
-    <div className="grid gap-6 lg:grid-cols-12 lg:items-end lg:gap-12">
-      <div className="lg:col-span-7">
-        <Eyebrow index={index} tone={tone}>
-          {eyebrow}
-        </Eyebrow>
-        <h2 className={`display-2 mt-5 ${tone === "dark" ? "text-white" : "text-navy-900"}`}>{title}</h2>
-      </div>
-      {(lead || action) && (
-        <div className="lg:col-span-5">
-          {lead && <p className={`text-[17px] leading-relaxed ${tone === "dark" ? "text-navy-200" : "text-graphite-600"}`}>{lead}</p>}
-          {action && <div className="mt-5">{action}</div>}
-        </div>
-      )}
+    <div className={center ? "mx-auto max-w-2xl text-center" : "max-w-2xl"}>
+      {eyebrow && <Eyebrow>{eyebrow}</Eyebrow>}
+      <h2 className={`display-2 ${eyebrow ? "mt-3" : ""}`}>{title}</h2>
+      {lead && <p className="mt-4 text-[17px] leading-relaxed">{lead}</p>}
     </div>
   );
 }
 
-export function TextLink({ href, children, tone = "light" }: { href: string; children: ReactNode; tone?: "light" | "dark" }) {
-  const cls = `group inline-flex items-center gap-2 font-display text-sm font-semibold underline decoration-amber decoration-2 underline-offset-[6px] transition-colors ${
-    tone === "dark" ? "text-white hover:text-amber" : "text-navy-900 hover:text-navy-600"
-  }`;
+export function TextLink({ href, children }: { href: string; children: ReactNode }) {
+  const cls = "group inline-flex items-center gap-1.5 font-display text-[15px] font-semibold text-brand hover:text-brand-dark";
   const inner = (
     <>
       {children}
-      <ArrowRight className="size-4 transition-transform group-hover:translate-x-1" />
+      <ArrowRight className="size-4 transition-transform group-hover:translate-x-0.5" />
     </>
   );
   return /^(https?:|mailto:|tel:)/.test(href) ? (
@@ -125,45 +102,12 @@ export function TextLink({ href, children, tone = "light" }: { href: string; chi
   );
 }
 
-/**
- * Clearly marked slot for a photograph the company has not yet supplied.
- * Nothing on this site uses stock imagery passed off as Balu's plant.
- */
-export function PhotoSlot({ subject, ratio = "aspect-[4/3]", tone = "dark", className = "" }: { subject: string; ratio?: string; tone?: "dark" | "light"; className?: string }) {
-  const dark = tone === "dark";
-  return (
-    <div
-      role="img"
-      aria-label={`Photograph to be supplied: ${subject}`}
-      className={`relative flex ${ratio} items-end overflow-hidden ${dark ? "blueprint bg-navy-800 text-navy-200" : "paper-grid bg-steel-100 text-graphite-500"} ${className}`}
-    >
-      <svg aria-hidden="true" className="absolute inset-0 size-full" preserveAspectRatio="none" viewBox="0 0 100 100">
-        <path d="M0 0 100 100M100 0 0 100" stroke="currentColor" strokeWidth="0.25" opacity="0.35" vectorEffect="non-scaling-stroke" />
-      </svg>
-      <div className={`relative m-4 border px-3 py-2 ${dark ? "border-navy-300/40 bg-navy-900/80" : "border-graphite-400/40 bg-white/85"}`}>
-        <p className={`label ${dark ? "text-amber" : "text-amber-800"}`}>Photograph to be supplied</p>
-        <p className={`mt-1 text-sm ${dark ? "text-white" : "text-graphite-800"}`}>{subject}</p>
-      </div>
-    </div>
-  );
-}
-
-/** Inline marker for a fact that still needs confirming by the company. */
-export function Pending({ children }: { children: ReactNode }) {
-  return (
-    <span className="inline-flex items-center gap-1.5 border border-dashed border-amber-800/50 bg-amber/10 px-2 py-0.5 font-mono text-[11px] uppercase tracking-[0.08em] text-amber-800">
-      <span aria-hidden="true" className="size-1.5 bg-amber-800" />
-      {children}
-    </span>
-  );
-}
-
 export function Breadcrumbs({ items }: { items: { label: string; href?: string }[] }) {
   return (
-    <nav aria-label="Breadcrumb" className="label text-navy-300">
+    <nav aria-label="Breadcrumb" className="text-sm text-muted">
       <ol className="flex flex-wrap items-center gap-x-2 gap-y-1">
         <li>
-          <Link href="/" className="hover:text-white">
+          <Link href="/" className="hover:text-brand">
             Home
           </Link>
         </li>
@@ -171,11 +115,11 @@ export function Breadcrumbs({ items }: { items: { label: string; href?: string }
           <li key={it.label} className="flex items-center gap-2">
             <span aria-hidden="true">/</span>
             {it.href ? (
-              <Link href={it.href} className="hover:text-white">
+              <Link href={it.href} className="hover:text-brand">
                 {it.label}
               </Link>
             ) : (
-              <span aria-current="page" className="text-white">
+              <span aria-current="page" className="font-medium text-ink">
                 {it.label}
               </span>
             )}
@@ -186,63 +130,42 @@ export function Breadcrumbs({ items }: { items: { label: string; href?: string }
   );
 }
 
-export function PageHero({
-  crumbs,
-  eyebrow,
-  title,
-  lead,
-  children,
-  aside,
-}: {
-  crumbs: { label: string; href?: string }[];
-  eyebrow: string;
-  title: ReactNode;
-  lead: ReactNode;
-  children?: ReactNode;
-  aside?: ReactNode;
-}) {
+/** Compact page banner: breadcrumb, title, one-line lead, actions beside the title on desktop. */
+export function PageHero({ crumbs, title, lead, children }: { crumbs: { label: string; href?: string }[]; title: ReactNode; lead?: ReactNode; children?: ReactNode }) {
   return (
-    <section className="relative overflow-hidden bg-navy-900 text-white">
-      <div aria-hidden="true" className="blueprint absolute inset-0" />
-      <div aria-hidden="true" className="absolute inset-x-0 bottom-0 h-px bg-amber/70" />
-      <div className="wrap relative pb-14 pt-10 lg:pb-20 lg:pt-14">
-        <Breadcrumbs items={crumbs} />
-        <div className="mt-10 grid gap-10 lg:mt-14 lg:grid-cols-12 lg:items-end">
-          <div className="lg:col-span-8">
-            <Eyebrow tone="dark">{eyebrow}</Eyebrow>
-            <h1 className="display-2 mt-5 max-w-[18ch] text-white lg:max-w-[20ch]">{title}</h1>
-            <p className="mt-6 max-w-2xl text-lg leading-relaxed text-navy-200">{lead}</p>
-            {children && <div className="mt-8 flex flex-wrap gap-3">{children}</div>}
-          </div>
-          {aside && <div className="lg:col-span-4">{aside}</div>}
+    <section className="border-b border-line bg-sky-50">
+      <div className="wrap flex flex-col gap-4 py-5 lg:flex-row lg:items-end lg:justify-between lg:gap-10 lg:py-7">
+        <div className="min-w-0">
+          <Breadcrumbs items={crumbs} />
+          <h1 className="mt-2 font-display text-[1.75rem] font-extrabold leading-tight tracking-tight lg:text-[2.25rem]">{title}</h1>
+          {lead && <p className="mt-1.5 max-w-2xl text-[15px] leading-relaxed lg:text-base">{lead}</p>}
         </div>
+        {children && <div className="flex shrink-0 flex-wrap gap-2.5">{children}</div>}
       </div>
     </section>
   );
 }
 
 export function CtaBand({
-  title = "Send us a drawing. We will come back with a quotation.",
-  lead = "Tell us the component, material and quantity. Our sales team reviews every enquiry against the machines best suited to make it.",
+  title = "Have a drawing or a sample? Get a quotation.",
+  lead = "Tell us the component, material and quantity and our sales team will get back to you.",
 }: {
   title?: string;
   lead?: string;
 }) {
   return (
-    <section className="relative overflow-hidden bg-navy-950 text-white">
-      <div aria-hidden="true" className="blueprint absolute inset-0 opacity-70" />
-      <div className="wrap relative grid gap-10 py-16 lg:grid-cols-12 lg:items-center lg:py-24">
-        <div className="lg:col-span-7">
-          <Eyebrow tone="dark">Request a quote</Eyebrow>
-          <h2 className="display-2 mt-5 max-w-[18ch]">{title}</h2>
-        </div>
-        <div className="lg:col-span-5">
-          <p className="text-[17px] leading-relaxed text-navy-200">{lead}</p>
-          <div className="mt-7 flex flex-wrap gap-3">
+    <section className="pb-12 lg:pb-16">
+      <div className="wrap">
+        <div className="flex flex-col items-start gap-6 rounded-2xl bg-sky-50 px-6 py-8 sm:px-10 lg:flex-row lg:items-center lg:justify-between lg:px-12 lg:py-10">
+          <div className="max-w-xl">
+            <h2 className="display-2">{title}</h2>
+            <p className="mt-3 text-[17px] leading-relaxed">{lead}</p>
+          </div>
+          <div className="flex shrink-0 flex-wrap gap-3">
             <ButtonLink href="/contact" size="lg">
               Request a quote
             </ButtonLink>
-            <ButtonLink href="/downloads" variant="outline-light" size="lg" arrow={false}>
+            <ButtonLink href="/downloads" variant="outline" size="lg" arrow={false}>
               Download catalogue
             </ButtonLink>
           </div>

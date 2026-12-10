@@ -61,41 +61,28 @@ export type NavGroup = { label: string; href: string; children?: NavItem[] };
 
 export const nav: NavGroup[] = [
   {
-    label: "Company",
+    label: "About",
     href: "/about",
     children: [
-      { label: "About us", href: "/about", note: "Who we are and how we work" },
-      { label: "Plants & infrastructure", href: "/infrastructure", note: "Machine list, plant and new facility" },
-      { label: "Quality & engineering", href: "/quality", note: "Inspection room and zero-defect policy" },
-      { label: "Careers", href: "/careers", note: "Current shop-floor vacancies" },
+      { label: "About us", href: "/about" },
+      { label: "Quality", href: "/quality" },
+      { label: "Plant & machinery", href: "/infrastructure" },
+      { label: "Careers", href: "/careers" },
+      { label: "Downloads", href: "/downloads" },
     ],
   },
-  {
-    label: "Capabilities",
-    href: "/capabilities",
-    children: [
-      { label: "CNC turning", href: "/capabilities#cnc-machining", note: "Sliding head, bar-fed and chucking" },
-      { label: "Multi-spindle automatics", href: "/capabilities#multi-spindle", note: "16 to 57 mm bar capacity" },
-      { label: "Single-spindle automatics", href: "/capabilities#single-spindle", note: "Index, Traub, Brown & Sharpe" },
-      { label: "VMC & milling", href: "/capabilities#vmc", note: "Vertical machining centres" },
-      { label: "Grinding", href: "/capabilities#grinding", note: "Centreless, profile, surface" },
-      { label: "Thread rolling", href: "/capabilities#thread-rolling", note: "Up to 50 mm" },
-      { label: "Tool making & CAD", href: "/capabilities#tool-making", note: "In-house form tools" },
-      { label: "All capabilities", href: "/capabilities", note: "Twelve processes under one roof" },
-    ],
-  },
+  { label: "Capabilities", href: "/capabilities" },
   {
     label: "Products",
     href: "/products",
     children: [
-      { label: "Product catalogue", href: "/products", note: "Search by name or part number" },
-      { label: "Hydraulic adaptors", href: "/products?category=straight", note: "BSPP, BSPT and JIC" },
-      { label: "Elbows & tees", href: "/products?category=elbows-tees", note: "90° compact elbows, tees" },
-      { label: "Plugs, caps & nuts", href: "/products?category=plugs-nuts", note: "Plugs, blanking caps, lock nuts" },
-      { label: "Sample turned parts", href: "/products#sample-parts", note: "Brass and steel components" },
+      { label: "All products", href: "/products" },
+      { label: "Straight adaptors", href: "/products?category=straight" },
+      { label: "Elbows & tees", href: "/products?category=elbows-tees" },
+      { label: "Plugs, caps & nuts", href: "/products?category=plugs-nuts" },
+      { label: "Bulkhead connectors", href: "/products?category=bulkhead" },
     ],
   },
   { label: "Industries", href: "/industries" },
-  { label: "Downloads", href: "/downloads" },
   { label: "Contact", href: "/contact" },
 ];

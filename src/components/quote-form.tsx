@@ -111,8 +111,8 @@ export function QuoteForm() {
 
   if (submitted) {
     return (
-      <div ref={doneRef} tabIndex={-1} className="border border-navy-900 bg-white p-7 outline-none lg:p-10">
-        <span className="inline-flex size-12 items-center justify-center bg-navy-900 text-amber">
+      <div ref={doneRef} tabIndex={-1} className="bg-white p-2 outline-none sm:p-4">
+        <span className="inline-flex size-12 items-center justify-center bg-brand text-white">
           <Check className="size-6" />
         </span>
         <h2 className="display-3 mt-6 text-navy-900">Your enquiry is ready to send.</h2>
@@ -121,11 +121,11 @@ export function QuoteForm() {
           {files.length > 0 && " Please attach your drawing files to the email before sending."}
         </p>
         <div className="mt-7 flex flex-wrap gap-3">
-          <a href={mailto} className="group inline-flex h-14 items-center gap-2.5 rounded-[2px] bg-amber px-7 font-display text-[15px] font-semibold text-navy-950 hover:bg-amber-600">
+          <a href={mailto} className="group inline-flex h-14 items-center gap-2.5 rounded-lg bg-amber px-7 font-display text-[15px] font-semibold text-ink hover:bg-amber-600">
             <Mail className="size-4" /> Send by email
             <ArrowRight className="size-4 transition-transform group-hover:translate-x-1" />
           </a>
-          <a href={whatsapp} target="_blank" rel="noopener noreferrer" className="inline-flex h-14 items-center gap-2.5 rounded-[2px] border border-navy-900/25 px-7 font-display text-[15px] font-semibold text-navy-900 hover:bg-navy-900 hover:text-white">
+          <a href={whatsapp} target="_blank" rel="noopener noreferrer" className="inline-flex h-14 items-center gap-2.5 rounded-lg border border-line px-7 font-display text-[15px] font-semibold text-navy-900 hover:border-brand hover:text-brand">
             <WhatsApp className="size-5" /> Send on WhatsApp
           </a>
           <button
@@ -139,7 +139,7 @@ export function QuoteForm() {
                 /* clipboard blocked */
               }
             }}
-            className="inline-flex h-14 items-center gap-2.5 rounded-[2px] px-4 font-display text-[15px] font-semibold text-navy-900 underline decoration-amber decoration-2 underline-offset-[6px]"
+            className="inline-flex h-14 items-center gap-2.5 rounded-lg px-4 font-display text-[15px] font-semibold text-navy-900 underline decoration-amber decoration-2 underline-offset-[6px]"
           >
             {copied ? "Copied" : "Copy enquiry text"}
           </button>
@@ -172,7 +172,7 @@ export function QuoteForm() {
   const errorCount = Object.values(errors).filter(Boolean).length;
 
   return (
-    <form ref={formRef} onSubmit={onSubmit} noValidate className="bg-white">
+    <form ref={formRef} onSubmit={onSubmit} noValidate>
       {errorCount > 0 && (
         <div role="alert" className="mb-6 border-l-4 border-red-600 bg-red-50 px-4 py-3 text-sm text-red-800">
           Please correct {errorCount} {errorCount === 1 ? "field" : "fields"} below.
@@ -180,8 +180,8 @@ export function QuoteForm() {
       )}
 
       <fieldset>
-        <legend className="label flex items-center gap-3 text-graphite-500">
-          <span className="text-amber-800">01</span> Your details
+        <legend className="font-display text-lg font-bold text-ink">
+          Your details
         </legend>
         <div className="mt-5 grid gap-5 sm:grid-cols-2">
           <Field label="Full name" name="name" required error={errors.name}>
@@ -203,11 +203,11 @@ export function QuoteForm() {
       </fieldset>
 
       <fieldset className="mt-10 border-t border-steel-200 pt-8">
-        <legend className="label flex items-center gap-3 pr-4 text-graphite-500">
-          <span className="text-amber-800">02</span> Requirement
+        <legend className="pr-4 font-display text-lg font-bold text-ink">
+          Your requirement
         </legend>
 
-        <div id="enquiry-list" className="mt-5 scroll-mt-32 border border-steel-200 bg-paper p-5">
+        <div id="enquiry-list" className="mt-5 scroll-mt-32 rounded-xl bg-mist p-5">
           <div className="flex items-center justify-between gap-4">
             <p className="text-sm font-medium text-navy-900">
               Enquiry list <span className="ml-1 font-mono text-[12px] text-graphite-500">{ready ? items.length : 0} items</span>
@@ -289,7 +289,7 @@ export function QuoteForm() {
           </p>
         )}
         <div className="mt-6 flex flex-col gap-4 sm:flex-row sm:items-center">
-          <button type="submit" className="group inline-flex h-14 items-center justify-center gap-2.5 rounded-[2px] bg-amber px-8 font-display text-[15px] font-semibold text-navy-950 transition-colors hover:bg-amber-600">
+          <button type="submit" className="group inline-flex h-14 items-center justify-center gap-2.5 rounded-lg bg-amber px-8 font-display text-[15px] font-semibold text-ink transition-colors hover:bg-amber-600">
             Submit enquiry
             <ArrowRight className="size-4 transition-transform group-hover:translate-x-1" />
           </button>

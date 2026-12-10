@@ -99,22 +99,22 @@ export function AddToEnquiry({ item, compact = false, tone = "light" }: { item: 
         onClick={() => toggle(item)}
         aria-pressed={added}
         aria-label={added ? `Remove ${item.label} from enquiry list` : `Add ${item.label} to enquiry list`}
-        className={`inline-flex size-8 items-center justify-center rounded-[2px] border transition-colors ${
-          added ? "border-navy-900 bg-navy-900 text-amber" : "border-steel-300 text-navy-900 hover:border-navy-900 hover:bg-navy-900 hover:text-white"
+        className={`inline-flex size-8 items-center justify-center rounded-lg border transition-colors ${
+          added ? "border-brand bg-brand text-white" : "border-steel-300 text-navy-900 hover:border-brand hover:border-brand hover:text-brand"
         }`}
       >
         {added ? <Check className="size-4" /> : <Plus className="size-4" />}
       </button>
     );
   }
-  const base = "inline-flex h-11 items-center justify-center gap-2.5 rounded-[2px] px-5 font-display text-sm font-semibold transition-colors";
+  const base = "inline-flex h-11 items-center justify-center gap-2.5 rounded-lg px-5 font-display text-sm font-semibold transition-colors";
   const cls = added
     ? tone === "dark"
-      ? "bg-white text-navy-950"
-      : "bg-navy-900 text-white"
+      ? "bg-white text-ink"
+      : "bg-brand text-white"
     : tone === "dark"
-      ? "border border-white/30 text-white hover:bg-white hover:text-navy-950"
-      : "border border-navy-900/25 text-navy-900 hover:bg-navy-900 hover:text-white";
+      ? "border border-white/30 text-white hover:bg-white hover:text-ink"
+      : "border border-line text-navy-900 hover:border-brand hover:text-brand";
   return (
     <button type="button" onClick={() => toggle(item)} aria-pressed={added} className={`${base} ${cls}`}>
       {added ? <Check className="size-4" /> : <Plus className="size-4" />}

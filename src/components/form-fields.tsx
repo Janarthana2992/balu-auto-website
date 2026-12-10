@@ -4,7 +4,7 @@ import { useId, useRef, useState, type ReactNode } from "react";
 import { Close, FileDoc, Upload } from "./icons";
 
 const inputBase =
-  "w-full rounded-[2px] border bg-white px-3.5 text-[15px] text-navy-900 placeholder:text-graphite-400 transition-colors focus:border-navy-900 focus:outline-none focus:ring-2 focus:ring-signal/40";
+  "w-full rounded-lg border bg-white px-3.5 text-[15px] text-navy-900 placeholder:text-graphite-400 transition-colors focus:border-brand focus:outline-none focus:ring-2 focus:ring-signal/40";
 
 export function Field({
   label,
@@ -34,7 +34,7 @@ export function Field({
             </span>
           )}
         </span>
-        {!required && <span className="font-mono text-[11px] uppercase tracking-[0.08em] text-graphite-400">Optional</span>}
+        {!required && <span className="text-xs text-muted">Optional</span>}
       </label>
       <div className="mt-1.5">
         {children({
@@ -97,7 +97,7 @@ export function FileDrop({
     <div>
       <div className="flex items-baseline justify-between gap-3 text-sm font-medium text-navy-900">
         <label htmlFor={id}>{label}</label>
-        <span className="font-mono text-[11px] uppercase tracking-[0.08em] text-graphite-400">Optional</span>
+        <span className="text-xs text-muted">Optional</span>
       </div>
       <div
         onDragOver={(e) => {
@@ -110,7 +110,7 @@ export function FileDrop({
           setOver(false);
           add(e.dataTransfer.files);
         }}
-        className={`mt-1.5 flex flex-col items-center justify-center gap-2 rounded-[2px] border border-dashed px-4 py-7 text-center transition-colors ${over ? "border-navy-900 bg-amber/10" : "border-steel-300 bg-paper"}`}
+        className={`mt-1.5 flex flex-col items-center justify-center gap-2 rounded-lg border border-dashed px-4 py-7 text-center transition-colors ${over ? "border-brand bg-sky-50" : "border-steel-300 bg-mist"}`}
       >
         <Upload className="size-6 text-navy-900" />
         <p className="text-[15px] text-navy-900">

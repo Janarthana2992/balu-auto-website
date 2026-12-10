@@ -1,100 +1,70 @@
 import type { Metadata } from "next";
 import { Suspense } from "react";
-import { Clock, Mail, MapPin, Phone, WhatsApp } from "@/components/icons";
+import { Mail, MapPin, Phone, WhatsApp } from "@/components/icons";
 import { QuoteForm } from "@/components/quote-form";
-import { CornerTicks } from "@/components/tech-drawing";
-import { PageHero } from "@/components/ui";
+import { Breadcrumbs } from "@/components/ui";
 import { addressOneLine, site, whatsappLink } from "@/content/site";
 
 export const metadata: Metadata = {
   title: "Contact & Request a Quote",
-  description:
-    "Request a quotation from Balu Auto Components. Send your drawing, material and quantity, or contact our sales team by phone, email or WhatsApp.",
+  description: "Request a quotation from Balu Auto Components. Send your drawing, material and quantity, or contact our sales team by phone, email or WhatsApp.",
   alternates: { canonical: "/contact" },
 };
 
 export default function ContactPage() {
   return (
     <>
-      <PageHero
-        crumbs={[{ label: "Contact" }]}
-        eyebrow="Contact · Request a quote"
-        title="Tell us what you need made."
-        lead="Send the component details, material and quantity, with a drawing if you have one. Please call us to discuss your individual requirements at any time."
-      />
-
-      <section className="py-12 lg:py-20">
-        <div className="wrap grid gap-12 lg:grid-cols-12 lg:gap-14">
-          <div className="lg:col-span-7 xl:col-span-8">
-            <h2 className="display-3 text-navy-900">Request a quote</h2>
-            <p className="mt-3 max-w-2xl text-[17px] leading-relaxed text-graphite-600">Takes about two minutes. The more detail you give, the more accurate the quotation.</p>
-            <div className="mt-8">
-              <Suspense fallback={<div className="h-[40rem] animate-pulse bg-paper" />}>
-                <QuoteForm />
-              </Suspense>
-            </div>
+      <section className="bg-gradient-to-b from-sky-50 to-white to-40% pb-12 pt-5 lg:pb-16 lg:pt-7">
+        <div className="wrap grid gap-6 lg:grid-cols-[1.6fr_1fr] lg:gap-10">
+          <div>
+            <Breadcrumbs items={[{ label: "Contact" }]} />
+            <h1 className="mt-2 font-display text-[1.75rem] font-extrabold leading-tight tracking-tight lg:text-[2.25rem]">Request a quote</h1>
+            <p className="mt-1.5 text-[15px] leading-relaxed lg:text-base">Send the component, material and quantity, with a drawing if you have one. We reply by email or phone.</p>
+          <div className="card mt-5 p-5 sm:p-7">
+            <Suspense fallback={<div className="h-[40rem] animate-pulse rounded-xl bg-mist" />}>
+              <QuoteForm />
+            </Suspense>
+          </div>
           </div>
 
-          <aside className="lg:col-span-5 xl:col-span-4">
-            <div className="space-y-5 lg:sticky lg:top-28">
-              <div className="relative bg-navy-900 p-7 text-white">
-                <CornerTicks tone="dark" />
-                <p className="label text-amber">Sales team</p>
-                <ul className="mt-5 space-y-5">
-                  <li className="flex gap-4">
-                    <Phone className="mt-1 size-5 shrink-0 text-amber" />
-                    <div>
-                      <p className="text-sm text-navy-300">Call</p>
-                      <ul className="mt-1 space-y-1">
-                        {site.phones.map((p) => (
-                          <li key={p.tel}>
-                            <a href={`tel:${p.tel}`} className="font-display text-lg font-semibold hover:text-amber">
-                              {p.display}
-                            </a>
-                          </li>
-                        ))}
-                      </ul>
-                    </div>
+          <aside>
+            <div className="space-y-5 lg:sticky lg:top-24 lg:mt-[5.75rem]">
+              <div className="rounded-2xl border border-sky-100 bg-sky-50 p-6">
+                <h2 className="font-display text-xl font-bold">Talk to our sales team</h2>
+                <ul className="mt-5 space-y-4">
+                  <li className="flex gap-3.5">
+                    <Phone className="mt-1 size-5 shrink-0 text-brand" />
+                    <ul className="space-y-1">
+                      {site.phones.map((p) => (
+                        <li key={p.tel}>
+                          <a href={`tel:${p.tel}`} className="text-[17px] font-semibold text-ink hover:text-brand">
+                            {p.display}
+                          </a>
+                        </li>
+                      ))}
+                    </ul>
                   </li>
-                  <li className="flex gap-4">
-                    <Mail className="mt-1 size-5 shrink-0 text-amber" />
-                    <div>
-                      <p className="text-sm text-navy-300">Email</p>
-                      <a href={`mailto:${site.email}`} className="mt-1 block font-display text-lg font-semibold hover:text-amber">
-                        {site.email}
-                      </a>
-                      <a href={`mailto:${site.infoEmail}`} className="block text-[15px] text-navy-200 hover:text-white">
-                        {site.infoEmail}
-                      </a>
-                    </div>
+                  <li className="flex gap-3.5">
+                    <Mail className="mt-0.5 size-5 shrink-0 text-brand" />
+                    <a href={`mailto:${site.email}`} className="text-[17px] font-semibold text-ink hover:text-brand">
+                      {site.email}
+                    </a>
                   </li>
-                  <li className="flex gap-4">
-                    <WhatsApp className="mt-1 size-5 shrink-0 text-amber" />
-                    <div>
-                      <p className="text-sm text-navy-300">WhatsApp</p>
-                      <a href={whatsappLink()} target="_blank" rel="noopener noreferrer" className="mt-1 block font-display text-lg font-semibold hover:text-amber">
-                        Start a chat
-                      </a>
-                    </div>
-                  </li>
-                  <li className="flex gap-4">
-                    <Clock className="mt-1 size-5 shrink-0 text-amber" />
-                    <div>
-                      <p className="text-sm text-navy-300">Office hours</p>
-                      <p className="mt-1.5">
-                        <span className="inline-flex items-center gap-1.5 border border-dashed border-amber/60 px-2 py-0.5 font-mono text-[11px] uppercase tracking-[0.08em] text-amber">To be confirmed</span>
-                      </p>
-                    </div>
+                  <li className="flex gap-3.5">
+                    <WhatsApp className="mt-0.5 size-5 shrink-0 text-brand" />
+                    <a href={whatsappLink()} target="_blank" rel="noopener noreferrer" className="text-[17px] font-semibold text-ink hover:text-brand">
+                      Chat on WhatsApp
+                    </a>
                   </li>
                 </ul>
               </div>
 
-              <div className="border border-steel-200 p-7">
-                <p className="label text-graphite-500">Plant address</p>
-                <address className="mt-4 flex gap-4 not-italic">
-                  <MapPin className="mt-1 size-5 shrink-0 text-amber-800" />
-                  <span className="text-[15px] leading-relaxed text-navy-900">
-                    <strong className="font-display font-bold">{site.name}</strong>
+              <div className="card p-6">
+                <h2 className="font-display text-xl font-bold">Plant address</h2>
+                <address className="mt-4 flex gap-3.5 not-italic">
+                  <MapPin className="mt-1 size-5 shrink-0 text-brand" />
+                  <span className="text-[16px] leading-relaxed text-ink">
+                    {site.name}
                     <br />
                     {site.address.line1}
                     <br />
@@ -103,19 +73,11 @@ export default function ContactPage() {
                     {site.address.city} – {site.address.postcode}, {site.address.country}
                   </span>
                 </address>
-                <iframe
-                  title={`Map showing ${site.name} at ${addressOneLine}`}
-                  src={site.mapsEmbed}
-                  loading="lazy"
-                  referrerPolicy="no-referrer-when-downgrade"
-                  className="mt-5 h-64 w-full border border-steel-200"
-                />
-                <a href={site.mapsLink} target="_blank" rel="noopener noreferrer" className="mt-4 inline-flex items-center gap-2 text-sm font-medium text-navy-900 underline decoration-amber decoration-2 underline-offset-4">
-                  Open in Google Maps for directions
+                <iframe title={`Map showing ${site.name} at ${addressOneLine}`} src={site.mapsEmbed} loading="lazy" referrerPolicy="no-referrer-when-downgrade" className="mt-4 h-44 w-full rounded-xl border border-line" />
+                <a href={site.mapsLink} target="_blank" rel="noopener noreferrer" className="mt-4 inline-block font-display text-sm font-semibold text-brand hover:text-brand-dark">
+                  Open in Google Maps
                 </a>
-                <p className="mt-4 text-[13px] text-graphite-500">
-                  GSTIN: <span className="font-mono text-graphite-700">{site.gstin}</span>
-                </p>
+                <p className="mt-3 text-sm text-muted">GSTIN: {site.gstin}</p>
               </div>
             </div>
           </aside>

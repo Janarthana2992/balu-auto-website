@@ -1,6 +1,6 @@
 # Content still needed from Balu Auto Components
 
-Everything below is marked on the site as a placeholder. Nothing has been filled with invented data.
+Items the company still needs to confirm or supply. Nothing has been filled with invented data.
 
 ## Must confirm before launch
 
@@ -19,17 +19,25 @@ Everything below is marked on the site as a placeholder. Nothing has been filled
 
 ## Photography
 
-There are no genuine plant or shop-floor photographs. Slots are marked "Photograph to be supplied":
+There are no genuine plant or shop-floor photographs. Since the light redesign (2026-12-10) the site no longer shows empty photo placeholders; it uses the hero drawing, catalogue product photos and the new-plant renderings instead. Real photographs would improve these places most:
 
-- Home: multi-spindle shop floor (wide)
-- About: plant exterior or main production hall
-- Quality: inspection and standards room; profile projector in use
-- Infrastructure: multi-spindle section; CNC turning section; tool room
-- Industries: one representative-components photo per sector (six)
+- Home hero and the About page (plant exterior or production hall)
+- Plant & machinery page (multi-spindle section, CNC section, tool room)
+- Quality page (inspection and standards room)
 
-To fill a slot, replace the `<PhotoSlot … />` with a `next/image` `<Image />`. A hero photograph can replace or sit behind the drawing in `src/app/page.tsx`.
+Product photographs are cropped from the catalogue PDF and are soft at large sizes. The sample-part photos from the old site are 100–160 px thumbnails and are shown at native size. New product photography would lift the catalogue noticeably.
 
-Product photographs are cropped from the catalogue PDF and are soft at large sizes. The 29 sample-part photos from the old site are 100–160 px thumbnails and are shown at native size. New product photography would lift the catalogue noticeably.
+## Removed in the light redesign
+
+To keep pages short, these were taken off the site. The data is still in `src/content/` if it is wanted back:
+
+- Capabilities: the "what it does", "benefits" and "applications" text (only the short description and equipment list remain)
+- Industries: sector requirements, component types and process links
+- Quality: the five-step process and the certification panel (now a short "request documents" note)
+- About: unconfirmed facts (year established, headcount, plant area, certifications)
+- Home: the six-step process and machine bar chart
+- Downloads: the "in preparation" list
+- Products: the nine reference-only sample parts (BUH-xxxxx, HMF90P08)
 
 ## Product data
 

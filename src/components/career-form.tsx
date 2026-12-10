@@ -56,8 +56,8 @@ export function CareerForm({ roles }: { roles: string[] }) {
 
   if (done) {
     return (
-      <div className="border border-navy-900 bg-white p-7 lg:p-9">
-        <span className="inline-flex size-12 items-center justify-center bg-navy-900 text-amber">
+      <div className="bg-white p-7 lg:p-9">
+        <span className="inline-flex size-12 items-center justify-center bg-brand text-white">
           <Check className="size-6" />
         </span>
         <h3 className="display-3 mt-6 text-navy-900">Your application is ready to send.</h3>
@@ -65,7 +65,7 @@ export function CareerForm({ roles }: { roles: string[] }) {
           Open the prepared email and {cv.length ? "attach your CV" : "attach your current CV"} before sending it to us.
         </p>
         <div className="mt-6 flex flex-wrap items-center gap-5">
-          <a href={mailto} className="group inline-flex h-14 items-center gap-2.5 rounded-[2px] bg-amber px-7 font-display text-[15px] font-semibold text-navy-950 hover:bg-amber-600">
+          <a href={mailto} className="group inline-flex h-14 items-center gap-2.5 rounded-lg bg-amber px-7 font-display text-[15px] font-semibold text-ink hover:bg-amber-600">
             <Mail className="size-4" /> Send application by email
             <ArrowRight className="size-4 transition-transform group-hover:translate-x-1" />
           </a>
@@ -116,7 +116,7 @@ export function CareerForm({ roles }: { roles: string[] }) {
         </div>
       </div>
       <div className="mt-7 flex flex-col gap-4 sm:flex-row sm:items-center">
-        <button type="submit" className="group inline-flex h-14 items-center justify-center gap-2.5 rounded-[2px] bg-navy-900 px-8 font-display text-[15px] font-semibold text-white hover:bg-navy-700">
+        <button type="submit" className="group inline-flex h-14 items-center justify-center gap-2.5 rounded-lg bg-brand px-8 font-display text-[15px] font-semibold text-white hover:bg-brand-dark">
           Submit application
           <ArrowRight className="size-4 transition-transform group-hover:translate-x-1" />
         </button>

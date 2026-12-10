@@ -2,7 +2,7 @@ import type { Metadata } from "next";
 import { CareerForm } from "@/components/career-form";
 import { Mail, MapPin, Phone } from "@/components/icons";
 import { Reveal } from "@/components/reveal";
-import { ButtonLink, Eyebrow, JsonLd, PageHero, SectionHead } from "@/components/ui";
+import { ButtonLink, JsonLd, PageHero, SectionHead } from "@/components/ui";
 import { site } from "@/content/site";
 
 export const metadata: Metadata = {
@@ -17,66 +17,39 @@ const vacancies = [
   {
     id: "machine-setter",
     title: "Machine Setter",
-    dept: "Production",
-    summary: "Set multi-spindle and single-spindle automatic lathes for production.",
-    requirements: ["Experience of multi-spindle machines and single-spindle autos, or similar automatic machine setting"],
+    text: "Experience of multi-spindle machines and single-spindle autos, or similar automatic machine setting.",
   },
   {
     id: "machine-operator",
     title: "Machine Operator",
-    dept: "Production",
-    summary: "Operate automatic and CNC machines and check parts at the machine.",
-    requirements: ["Basic engineering knowledge of micrometers and verniers", "Training will be given"],
+    text: "Basic engineering knowledge of micrometers and verniers. Training will be given.",
   },
   {
     id: "maintenance-engineer",
     title: "Machine Maintenance Engineer",
-    dept: "Maintenance",
-    summary: "Keep the automatic lathes running and carry out mechanical repairs.",
-    requirements: ["Experience of repairing automatics, including changing spindle bearings and clutches"],
+    text: "Experience of repairing automatics, including changing spindle bearings and clutches.",
   },
 ];
 
 export default function CareersPage() {
   return (
     <>
-      <PageHero
-        crumbs={[{ label: "Careers" }]}
-        eyebrow="Careers"
-        title="Work where the parts are actually made."
-        lead="We are looking for people who know automatic lathes, or who want to learn. Three shop-floor roles are open at our plant."
-      >
+      <PageHero crumbs={[{ label: "Careers" }]} title="Careers" lead="We are looking for people who know automatic lathes, or who want to learn.">
         <ButtonLink href="#apply">Apply now</ButtonLink>
-        <ButtonLink href="#vacancies" variant="outline-light" arrow={false}>
-          Current vacancies
-        </ButtonLink>
       </PageHero>
 
       <section id="vacancies" className="section-y scroll-mt-24">
         <div className="wrap">
-          <SectionHead index="01" eyebrow="Current vacancies" title="Three open roles." lead="All roles are based at our plant in Uthukadu, Walajabad Taluk, Kanchipuram District." />
-          <ul className="mt-14 border-t border-navy-900">
+          <SectionHead title="Current vacancies" />
+          <ul className="mt-8 grid gap-5 md:grid-cols-3">
             {vacancies.map((job, i) => (
-              <Reveal as="li" key={job.id} delay={i * 60} className="grid gap-5 border-b border-steel-200 py-8 lg:grid-cols-12 lg:gap-10">
-                <div className="lg:col-span-4">
-                  <span className="label text-amber-800">
-                    {String(i + 1).padStart(2, "0")} · {job.dept}
-                  </span>
-                  <h3 className="mt-3 font-display text-2xl font-bold tracking-[-0.02em] text-navy-900">{job.title}</h3>
-                  <p className="mt-2 flex items-center gap-2 text-sm text-graphite-500">
-                    <MapPin className="size-4" /> Walajabad, Kanchipuram
-                  </p>
-                </div>
-                <div className="lg:col-span-6">
-                  <p className="text-[17px] leading-relaxed text-graphite-700">{job.summary}</p>
-                  <h4 className="label mt-5 text-graphite-500">What we are looking for</h4>
-                  <ul className="mt-2 list-disc space-y-1.5 pl-5 text-[15px] leading-relaxed text-graphite-600 marker:text-amber-800">
-                    {job.requirements.map((r) => (
-                      <li key={r}>{r}</li>
-                    ))}
-                  </ul>
-                </div>
-                <div className="lg:col-span-2 lg:text-right">
+              <Reveal as="li" key={job.id} delay={i * 60} className="card flex flex-col p-6">
+                <h3 className="font-display text-xl font-bold">{job.title}</h3>
+                <p className="mt-1.5 flex items-center gap-1.5 text-sm text-muted">
+                  <MapPin className="size-4" /> Walajabad, Kanchipuram
+                </p>
+                <p className="mt-4 flex-1 text-[16px] leading-relaxed">{job.text}</p>
+                <div className="mt-5">
                   <ButtonLink href="#apply" variant="outline">
                     Apply
                   </ButtonLink>
@@ -87,28 +60,24 @@ export default function CareersPage() {
         </div>
       </section>
 
-      <section id="apply" className="section-y scroll-mt-24 bg-paper">
-        <div className="wrap grid gap-12 lg:grid-cols-12 lg:gap-16">
-          <div className="lg:col-span-5">
-            <Eyebrow index="02">Application</Eyebrow>
-            <h2 className="display-2 mt-5 text-navy-900">Apply for a vacancy.</h2>
-            <p className="mt-6 text-[17px] leading-relaxed text-graphite-600">
-              Complete the form with a brief outline of your experience and attach your current CV. You can also apply directly by phone or email.
-            </p>
-            <ul className="mt-8 space-y-4 text-[15px]">
+      <section id="apply" className="section-y scroll-mt-24 bg-mist">
+        <div className="wrap grid gap-10 lg:grid-cols-[1fr_1.5fr] lg:gap-14">
+          <div>
+            <SectionHead title="Apply for a vacancy" lead="Fill in the form with a brief outline of your experience and attach your CV. You can also apply by phone or email." />
+            <ul className="mt-6 space-y-3 text-[16px]">
               <li>
-                <a href={`tel:${site.phones[0].tel}`} className="inline-flex items-center gap-3 font-medium text-navy-900 hover:underline">
-                  <Phone className="size-4 text-amber-800" /> {site.phones[0].display}
+                <a href={`tel:${site.phones[0].tel}`} className="inline-flex items-center gap-3 font-medium text-ink hover:text-brand">
+                  <Phone className="size-4 text-brand" /> {site.phones[0].display}
                 </a>
               </li>
               <li>
-                <a href={`mailto:${site.email}?subject=Job%20application`} className="inline-flex items-center gap-3 font-medium text-navy-900 hover:underline">
-                  <Mail className="size-4 text-amber-800" /> {site.email}
+                <a href={`mailto:${site.email}?subject=Job%20application`} className="inline-flex items-center gap-3 font-medium text-ink hover:text-brand">
+                  <Mail className="size-4 text-brand" /> {site.email}
                 </a>
               </li>
             </ul>
           </div>
-          <div className="lg:col-span-7">
+          <div className="card overflow-hidden">
             <CareerForm roles={vacancies.map((v) => v.title)} />
           </div>
         </div>
@@ -121,7 +90,7 @@ export default function CareersPage() {
             "@context": "https://schema.org",
             "@type": "JobPosting",
             title: job.title,
-            description: `${job.summary} ${job.requirements.join(". ")}.`,
+            description: job.text,
             hiringOrganization: { "@type": "Organization", name: site.name, sameAs: site.url },
             jobLocation: {
               "@type": "Place",

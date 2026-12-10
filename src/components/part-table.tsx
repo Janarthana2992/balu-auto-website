@@ -40,7 +40,7 @@ export function PartTable({ columns, rows, familyLabel }: { columns: string[]; r
             value={q}
             onChange={(e) => setQ(e.target.value)}
             placeholder="Filter by part no. or size"
-            className="h-11 w-full rounded-[2px] border border-steel-300 bg-white pl-10 pr-3 text-[15px] placeholder:text-graphite-400 focus:border-navy-900 focus:outline-none focus:ring-2 focus:ring-signal/40"
+            className="h-11 w-full rounded-lg border border-steel-300 bg-white pl-10 pr-3 text-[15px] placeholder:text-graphite-400 focus:border-brand focus:outline-none focus:ring-2 focus:ring-signal/40"
           />
         </div>
         <div className="flex items-center gap-4">
@@ -50,7 +50,7 @@ export function PartTable({ columns, rows, familyLabel }: { columns: string[]; r
           <button
             type="button"
             onClick={toggleVisible}
-            className="inline-flex h-10 items-center gap-2 rounded-[2px] border border-navy-900/25 px-4 font-display text-sm font-semibold text-navy-900 transition-colors hover:bg-navy-900 hover:text-white"
+            className="inline-flex h-10 items-center gap-2 rounded-lg border border-line px-4 font-display text-sm font-semibold text-navy-900 transition-colors hover:border-brand hover:text-brand"
           >
             {allVisibleSelected ? <Check className="size-4" /> : <Plus className="size-4" />}
             {allVisibleSelected ? "Remove shown" : "Add all shown"}
@@ -58,10 +58,10 @@ export function PartTable({ columns, rows, familyLabel }: { columns: string[]; r
         </div>
       </div>
 
-      <div className="mt-4 max-h-[34rem] overflow-auto border border-steel-200">
+      <div className="mt-4 max-h-[34rem] overflow-auto rounded-lg border border-line">
         <table className="w-full border-collapse text-left">
           <caption className="sr-only">Part numbers and thread sizes for {familyLabel}</caption>
-          <thead className="sticky top-0 z-10 bg-navy-900 text-white">
+          <thead className="sticky top-0 z-10 bg-sky-50 text-ink">
             <tr>
               <th scope="col" className="label px-2.5 py-3.5 font-medium sm:px-4">
                 Part no.
